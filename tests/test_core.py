@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import numpy as np
 from projectiongan.config import TrainConfig, PredictConfig, load_config, save_config
-from projectiongan.data import load_silhouettes
+from projectiongan.data import load_silhouettes, unpack_training_views
 from projectiongan.geometry import model_output_to_voxel, save_binvox_dense
 from projectiongan.outputs import get_experiment_dirs, write_metrics_csv, write_summary_csv
 from projectiongan.provenance import sha256_file
@@ -61,6 +61,27 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(images.dtype, np.float64)
         np.testing.assert_array_equal(np.unique(images), [-1.0, 1.0])
 
+    def test_unpack_training_views_preserves_order_and_batch(self):
+        for size in (1, 3):
+            views = tuple(np.full((size, 2, 2, 1), axis) for axis in range(3))
+            labels, weights = object(), object()
+            for batch in (views, list(views), (views,), (list(views),),
+                          (views, labels), (views, labels, weights)):
+                with self.subTest(size=size, wrapped=batch is not views):
+                    result = unpack_training_views(batch)
+                    self.assertEqual(len(result), 3)
+                    for actual, expected in zip(result, views):
+                        self.assertIs(actual, expected)
+                        self.assertEqual(actual.shape, (size, 2, 2, 1))
+
+    def test_unpack_training_views_rejects_malformed_batches(self):
+        for batch in (None, (), (object(),), (object(), object()),
+                      ((object(), object()),), ((object(),) * 4,),
+                      (object(),) * 4):
+            with self.subTest(batch=batch):
+                with self.assertRaisesRegex(ValueError, 'three training views'):
+                    unpack_training_views(batch)
+
     def test_dataset_rejects_unscaled_or_wrong_shapes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'bad.npy'
@@ -75,8 +96,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(sha256_file(Path(binvox_rw.__file__)), expected['binvox_rw.py'])
 
     def test_binvox_axis_order_and_run_lengths(self):
-        if 'bool' not in np.__dict__:
-            self.skipTest('Unmodified vendor reader requires the pinned NumPy 1.23.5 alias.')
+        # The dense vendor reader uses built-in bool, not the legacy np.bool alias.
         volume = np.zeros((16, 16, 16), dtype=bool)
         volume[1:11, 2:12, 3:13] = True
         volume[1, 2, 3] = False
