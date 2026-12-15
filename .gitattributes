@@ -1,0 +1,6 @@
+*.py text eol=lf
+src/projectiongan/vendor/binvox_rw.py -text
+*.md text eol=lf
+*.json text eol=lf
+*.npy binary
+*.h5 binary

@@ -1,0 +1,15 @@
+{
+  "count": 1000,
+  "batch_size": 50,
+  "voxel_size": 64,
+  "projection_num": 30,
+  "save_voxel_files": true,
+  "save_stl_files": true,
+  "save_rough_voxel": false,
+  "save_projection_images": false,
+  "outlier_nb_points": 25,
+  "outlier_radius": 3.0,
+  "mesh_smooth_beta": 0.5,
+  "threshold": 0.5,
+  "seed": 42
+}

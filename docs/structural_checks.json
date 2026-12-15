@@ -1,0 +1,104 @@
+[
+  {
+    "function": "set_generator_64",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "set_discriminator_64",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_proj_multi_tf_new",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_proj_multi_tf_lowpass",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "discriminator_loss",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "generator_loss",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_largest_contour",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_feret_3d",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_roundness_3d",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_sphericity_3d",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_convexity_3d",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_wl_aspect_ratio_3d",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_tl_ratio",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "get_tw_ratio",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "model_output_to_voxel",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "save_binvox_dense",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "infer_noise_shape",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "sample_noise",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "ensure_dir",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "natural_sort_key",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "write_metrics_csv",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "write_summary_csv",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "WGanGP.compile_gan",
+    "unchanged_executable_ast": true
+  },
+  {
+    "function": "WGanGP.gradient_penalty_2d",
+    "match_after_normalization": true,
+    "normalization": "Remove the original singleton-batch squeeze branch only."
+  },
+  {
+    "function": "WGanGP.train_step discriminator/generator updates",
+    "match_after_normalization": true,
+    "normalization": "Compare update body after input unpacking, map self.latent_size/self.noise_dev back to original globals."
+  }
+]

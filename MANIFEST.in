@@ -1,0 +1,4 @@
+include README.md LICENSE.md THIRD_PARTY_NOTICES.md
+recursive-include docs *.md *.json
+recursive-include configs *.json
+recursive-include src/projectiongan/vendor COPYING

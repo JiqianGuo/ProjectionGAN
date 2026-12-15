@@ -1,0 +1,8 @@
+{
+  "train_one2many_64.py": "8d73cfd2d36288dfef1c12113b10ef5a5ab0744ec6a15cd7ea3b1365f3059ff0",
+  "predict_measure_auto.py": "ab3fe6a344be90bfecc4c61ddba35f32b1f095b56289035aa08408f42466991e",
+  "generator_64.py": "8647abd032b688d9cbda67602a0ce5b67cee46d1ff40df39a69c423083972040",
+  "discriminator_64.py": "c93e75d3ca06afdc51d363baabdfa3929033096960ae5538789d912f99a3de60",
+  "binvox_rw.py": "d5715d5a31176d58962c2656f3e06e965af599e71fc6c929854f6ac7b6609de5",
+  "limestone_2000.npy": "26bae01cde726999d218307cd00bab339d6e5abd40cd39a3ffa5e9788a918164"
+}

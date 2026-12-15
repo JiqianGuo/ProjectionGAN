@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying manuscript. Add its final publication DOI when available."
+type: software
+title: "ProjectionGAN: Dual-Projection Adversarial Learning for 3D Particle Morphology"
+version: 0.1.0
+authors:
+  - family-names: Giannis
+    given-names: Kostas
+  - family-names: Guo
+    given-names: Jiqian
+  - family-names: Schilde
+    given-names: Carsten
