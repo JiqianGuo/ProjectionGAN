@@ -1,4 +1,4 @@
-"""Load normalized silhouettes and reproduce the three independent splits."""
+"""Load normalized silhouettes, reproduce splits, and unpack training views."""
 import numpy as np
 
 
@@ -24,3 +24,20 @@ def split_silhouettes(images, test_fraction=0.1):
     train = tuple(images[indices[0]] for indices in splits)
     test = tuple(images[indices[1]] for indices in splits)
     return train, test, splits
+
+
+def unpack_training_views(data):
+    """Extract the three unpaired views from a Keras training batch.
+
+    Keras 2.10 wraps multi-input ``fit(x=views)`` as ``(views,)``.
+    Also accept direct view triplets and the standard wrapped (x, y[, weight])
+    forms. As in the original GAN, only x is used; labels and weights are not
+    part of the adversarial objective. Do not modify, stack or squeeze views.
+    """
+    if isinstance(data, (tuple, list)) and 1 <= len(data) <= 3:
+        if isinstance(data[0], (tuple, list)):
+            data = data[0]
+    if (not isinstance(data, (tuple, list)) or len(data) != 3
+            or any(isinstance(view, (tuple, list)) for view in data)):
+        raise ValueError('Expected three training views (x, y, z).')
+    return tuple(data)

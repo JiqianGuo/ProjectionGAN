@@ -1,6 +1,7 @@
 """Original WGAN-GP objective and update sequence."""
 import keras
 import tensorflow as tf
+from .data import unpack_training_views
 from .projections import get_proj_multi_tf_new, get_proj_multi_tf_lowpass
 
 
@@ -59,8 +60,7 @@ class WGanGP(keras.Model):
         return gp
 
     def train_step(self, data):
-        inputs, _, _ = keras.utils.unpack_x_y_sample_weight(data)
-        real_x, real_y, real_z = inputs
+        real_x, real_y, real_z = unpack_training_views(data)
         batch_size = tf.shape(real_x)[0]
 
         # Train the discriminator
