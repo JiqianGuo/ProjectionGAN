@@ -8,10 +8,11 @@ This repository contains the limestone example accompanying:
 Learning for 3D particle morphology under single-view supervision**  
 Kostas Giannis, Jiqian Guo, and Carsten Schilde, iPAT, TU Braunschweig.
 
-This is a preparation for public release, based on the supplied research
-scripts. It implements the limestone training and generation/evaluation paths;
-it does not include every experiment, comparison, or figure in the manuscript.
-No pretrained model is included.
+**Published paper:** [Read the article on ScienceDirect](https://www.sciencedirect.com/science/article/pii/S1474034626012759).
+
+This repository implements the limestone training and generation/evaluation
+workflows accompanying the published paper. It does not include every
+experiment, comparison, or figure in the paper. No pretrained model is included.
 
 ## Installation
 
@@ -179,12 +180,4 @@ projectiongan-predict --help
 Tests requiring optional dependencies are explicitly skipped if unavailable.
 The included CI uses Python 3.10 and the pinned dependencies to run the tests;
 it does not train to convergence. See `docs/VALIDATION.md` for what was actually
-verified during this preparation.
-
-## Publication details to finish
-
-Before public release, the authors should select a code license accounting
-for the bundled GPL-3.0-or-later plugin, document the data redistribution terms
-and exact source citation, and add the final paper DOI/citation when available.
-See `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, and `data/README.md`. No DOI,
-repository URL, dataset permission, or pretrained checkpoint is invented here.
+verified for this repository.
